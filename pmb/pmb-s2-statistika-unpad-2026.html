@@ -70,6 +70,7 @@ footer{background:#061b2d;color:#b7c9d4;padding:54px 0 28px}.footer-grid{display
 }
 
 </style>
+<link rel="stylesheet" href="../assets/news-sdg4.css?v=20261130">
 </head>
 <body>
 <div class="topbar"><div class="container"><span><strong>Program Magister</strong> · FMIPA Universitas Padjadjaran</span><span>Berita Akademik · 13 Agustus 2026</span></div></div>
@@ -297,4 +298,5 @@ const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lig
 document.querySelectorAll('[data-lightbox]').forEach(el=>el.addEventListener('click',()=>{lbImg.src=el.dataset.lightbox;lbImg.alt=el.dataset.caption||'Dokumentasi kegiatan';lbCap.textContent=el.dataset.caption||'';lb.classList.add('open');document.body.style.overflow='hidden';}));
 function closeLB(){lb.classList.remove('open');document.body.style.overflow='';lbImg.src='';}document.querySelector('.lightbox-close').addEventListener('click',closeLB);lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
 </script>
+<aside class="news-sdg4-footer" aria-label="SDG 4"><img src="../assets/academic-news/sdg4.png" alt="SDG 4: Pendidikan Berkualitas" width="72" height="72" loading="lazy"><div><strong>SDG 4</strong><span>Pendidikan Berkualitas · Quality Education</span></div></aside>
 </body></html>

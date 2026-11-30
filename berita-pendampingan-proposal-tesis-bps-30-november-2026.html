@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berita Akademik | Diskusi Persiapan Proposal Tesis</title>
+  <style>
+    :root {
+      --green-900: #0b4f3e;
+      --green-800: #0f6b54;
+      --green-700: #168066;
+      --gold-500: #f2c94c;
+      --gold-600: #e0b126;
+      --cream: #f8faf8;
+      --navy: #183153;
+      --text: #1f2937;
+      --muted: #64748b;
+      --card: rgba(255,255,255,0.92);
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(242, 201, 76, 0.20), transparent 22%),
+        linear-gradient(180deg, #eef8f0 0%, #f5f8f6 45%, #ffffff 100%);
+      line-height: 1.72;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(170%) blur(14px);
+      background: rgba(255,255,255,0.92);
+      border-bottom: 1px solid rgba(15, 107, 84, 0.10);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; flex: 0 0 auto; }
+    .brand-text { min-width: 0; }
+    .brand-kicker {
+      margin: 0 0 2px 0;
+      color: var(--green-800);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .brand-title { margin: 0; font-size: 18px; line-height: 1.15; color: var(--navy); font-weight: 900; }
+    .brand-subtitle { margin: 3px 0 0; color: #667085; font-size: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 12px 18px; border-radius: 999px;
+      font-weight: 800; font-size: 14px;
+      background: linear-gradient(135deg, var(--green-900), #133f71);
+      color: #fff; box-shadow: 0 10px 22px rgba(19, 63, 113, 0.20);
+      transition: transform .2s ease, box-shadow .2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(19, 63, 113, 0.24); }
+
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0e3b2f;
+    }
+    .hero-bg { position: absolute; inset: 0; background-image: url('assets/academic-news/pendampingan-bps-20261130/image-01.jpg'); background-size: cover; background-position: center; filter: saturate(1.02); }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7,26,39,0.68) 0%, rgba(7,26,39,0.42) 35%, rgba(7,26,39,0.28) 100%),
+        linear-gradient(135deg, rgba(11,79,62,0.70) 0%, rgba(22,128,102,0.38) 55%, rgba(242,201,76,0.18) 100%);
+      z-index: 1;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: auto 0 0 0; height: 180px;
+      background: linear-gradient(180deg, rgba(245,248,246,0) 0%, rgba(245,248,246,0.96) 88%, #f5f8f6 100%);
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; width: 100%; padding: 86px 0 210px; color: #fff; }
+    .hero-grid { width: min(760px, 100%); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.12);
+      font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.05;
+      font-weight: 900;
+      text-wrap: balance;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.16);
+    }
+    .hero p.lead {
+      margin: 20px 0 18px;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.8;
+      color: rgba(255,255,255,0.94);
+      max-width: 760px;
+    }
+    .highlight-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(242,201,76,.98), rgba(224,177,38,.98));
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(224,177,38,0.28);
+    }
+
+    .meta-wrap { position: relative; z-index: 3; margin-top: -110px; }
+    .meta-panel {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(15, 107, 84, 0.08);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .meta-item {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbf8 100%);
+      border: 1px solid rgba(15, 107, 84, 0.08);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .meta-item .label { color: #6b7280; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .meta-item .value { color: var(--navy); font-size: 15px; font-weight: 850; line-height: 1.45; }
+
+    main { padding: 34px 0 72px; }
+    .content-grid { display: grid; grid-template-columns: 1.55fr 0.95fr; gap: 26px; align-items: start; }
+    .card {
+      background: rgba(255,255,255,0.93);
+      border: 1px solid rgba(15, 107, 84, 0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+    .article h2, .sidebar h3, .section-title {
+      margin: 0 0 16px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .article h2 { font-size: clamp(30px, 3vw, 40px); font-weight: 900; }
+    .article p { margin: 0 0 18px; font-size: 17px; color: #344054; text-align: justify; }
+    .accent-quote {
+      margin: 22px 0;
+      padding: 18px 20px 18px 24px;
+      border-left: 5px solid var(--gold-600);
+      border-radius: 0 18px 18px 0;
+      background: linear-gradient(90deg, rgba(242,201,76,0.18), rgba(242,201,76,0.06));
+      font-size: 18px;
+      font-weight: 700;
+      color: #22314d;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .pill {
+      padding: 11px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(11,79,62,0.10), rgba(242,201,76,0.15));
+      border: 1px solid rgba(11,79,62,0.10);
+      color: var(--green-900); font-weight: 800; font-size: 13px;
+    }
+
+    .sidebar-image { border-radius: 18px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); }
+    .sidebar-image img { width: 100%; height: auto; display: block; }
+    .mini-note { color: #475467; font-size: 15px; }
+    .stats-grid { display: grid; gap: 14px; margin-top: 20px; }
+    .stat-box {
+      border-radius: 18px; padding: 18px;
+      background: linear-gradient(135deg, rgba(11,79,62,.96), rgba(22,128,102,.96));
+      color: #fff;
+      position: relative; overflow: hidden;
+    }
+    .stat-box::after {
+      content: ""; position: absolute; width: 140px; height: 140px; right: -40px; top: -50px;
+      background: radial-gradient(circle, rgba(242,201,76,0.34), transparent 68%);
+    }
+    .stat-box strong { display: block; font-size: 28px; line-height: 1.05; margin-bottom: 6px; }
+    .stat-box span { font-size: 14px; color: rgba(255,255,255,0.92); }
+
+    .gallery-section { margin-top: 28px; }
+    .gallery-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+    .gallery-head p { margin: 8px 0 0; color: #475467; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 22px; background: #fff;
+      border: 1px solid rgba(15, 107, 84, 0.10); box-shadow: var(--shadow);
+    }
+    .gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
+    .gallery-item:hover img { transform: scale(1.035); }
+    .caption { padding: 16px 18px 18px; }
+    .caption strong { display: block; color: var(--navy); margin-bottom: 6px; font-size: 16px; }
+    .caption span { color: #475467; font-size: 14px; }
+
+    .footer-note {
+      margin-top: 30px; text-align: center; padding: 24px 20px;
+      color: #38556f; font-weight: 700;
+    }
+
+    @media (max-width: 1024px) {
+      .meta-panel { grid-template-columns: repeat(2, 1fr); }
+      .content-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 28px, 1180px); }
+      .topbar-inner { padding: 12px 0; }
+      .brand-title { font-size: 15px; }
+      .brand-subtitle { font-size: 11px; }
+      .hero-content { padding: 70px 0 184px; }
+      .hero { min-height: 78vh; }
+      .meta-wrap { margin-top: -92px; }
+      .meta-panel { grid-template-columns: 1fr; padding: 14px; }
+      .card { padding: 22px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .btn { padding: 11px 15px; font-size: 13px; }
+      .brand img { width: 42px; height: 42px; }
+    }
+  
+.header-actions{display:flex;align-items:center;gap:16px}.brand img{width:66px;height:66px}.sdg-icon{width:62px;height:62px;object-fit:contain}.sdg-fallback{background:#c5192d;color:white;padding:8px;font-weight:800;font-size:10px}.hero{min-height:75vh}.hero::before{background:linear-gradient(0deg,rgba(5,38,31,.88),rgba(5,38,31,.30) 65%,rgba(223,181,54,.18)),linear-gradient(90deg,rgba(5,38,31,.46),transparent)}.hero::after{display:none}.hero-content{padding:100px 0 125px}.hero-grid{width:min(1180px,calc(100% - 48px))}.hero h1{max-width:850px;font-size:clamp(34px,4.3vw,60px)}.hero p.lead{max-width:720px}.meta-wrap{margin-top:-36px}.sdg-section{margin-top:26px;border-left:5px solid #c5192d}.sdg-section h3{margin-top:0;color:#183153}.sdg-section a{color:#0b4f3e;font-weight:700}.gallery-item img{cursor:zoom-in}.hero-grid{animation:appear .75s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}dialog{border:0;background:#101b18;color:white;padding:12px;border-radius:16px;max-width:94vw;max-height:94vh}dialog::backdrop{background:rgba(0,0,0,.84)}dialog img{max-height:78vh;max-width:88vw;object-fit:contain;margin:auto}dialog button{display:block;margin:0 0 10px auto;padding:8px 15px;border:0;border-radius:20px;cursor:pointer}#galeri{scroll-margin-top:100px}@media(max-width:700px){.brand img{width:48px;height:48px}.sdg-icon{width:42px;height:42px}.header-actions{gap:6px}.header-actions .btn{display:none}.hero-grid{width:calc(100% - 28px)}.hero-content{padding:70px 0 90px}.meta-wrap{margin-top:-25px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><nav style="padding:16px 5%;background:#fff"><a href="index.html#berita-akademik" style="color:#164b4b;font-weight:700">← Kembali ke Berita Akademik</a></nav>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="assets/academic-news/pendampingan-bps-20261130/image-02.png" alt="Logo Universitas Padjadjaran" />
+        <div class="brand-text">
+          <p class="brand-kicker">Berita Akademik</p>
+          <h1 class="brand-title">S2 Statistika Terapan • FMIPA Universitas Padjadjaran</h1>
+          <p class="brand-subtitle">Pendampingan intensif menuju kelulusan tepat waktu, berkualitas, dan bereputasi internasional</p>
+        </div>
+      </div>
+      <div class="header-actions"><a href="https://sdgs.un.org/goals/goal4" aria-label="SDG 4 Pendidikan Berkualitas"><img class="sdg-icon" src="assets/academic-news/sdg4.png" alt="SDG 4 Quality Education" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="sdg-fallback" hidden>4 · QUALITY EDUCATION</span></a><a class="btn" href="#galeri">Lihat Galeri</a></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="container hero-grid">
+        <div class="eyebrow">Kabar Akademik • Pendampingan Tesis</div>
+        <h1>Pendampingan Proposal Tesis Kelas Kerja Sama BPS: Menuju Kelulusan Tepat Waktu dan Berkualitas</h1>
+        <p class="lead">
+          Pada hari ini, bertempat di <strong>Ruang Diskusi Program Studi S2 Statistika Terapan FMIPA Unpad</strong>, telah dilaksanakan kegiatan pendampingan dan diskusi persiapan proposal tesis pada pukul <strong>13.00–17.00 WIB</strong>. Kegiatan ini menjadi bagian penting dari komitmen program studi dalam memastikan seluruh mahasiswa memperoleh arahan yang terstruktur dan bermakna.
+        </p>
+        <div class="highlight-pill">AEE 100% • Target lulus 1,5 tahun • Publikasi jurnal internasional bereputasi</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="meta-wrap">
+    <div class="container">
+      <div class="meta-panel">
+        <div class="meta-item">
+          <div class="label">Hari & Tanggal</div>
+          <div class="value">Senin, 30 November 2026</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">Waktu</div>
+          <div class="value">13.00–17.00 WIB</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">Lokasi</div>
+          <div class="value">Ruang Diskusi Program Studi S2 Statistika Terapan FMIPA Unpad</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">Peserta</div>
+          <div class="value">Mahasiswa Kelas Kerja Sama BPS, serta akan dilanjutkan untuk mahasiswa Reguler dan Fast Track</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <div class="content-grid">
+        <article class="card article">
+          <h2>Pendampingan Intensif untuk Mencapai Kelulusan Tepat Waktu</h2>
+          <p>
+            Kegiatan pendampingan ini dirancang sebagai ruang diskusi akademik yang kondusif untuk mengarahkan mahasiswa dalam menyusun proposal tesis secara lebih sistematis, fokus, dan terukur. Dalam suasana yang intens namun tetap hangat, mahasiswa memperoleh masukan terkait penajaman topik, struktur penulisan, substansi metodologi, serta arah pengembangan riset yang relevan dan berkualitas.
+          </p>
+          <p>
+            Program studi meyakini bahwa salah satu kunci dalam mencapai <strong>lulusan tepat waktu dengan AEE 100%</strong> adalah adanya pendampingan yang nyata, dekat, dan berkelanjutan, khususnya pada fase krusial penulisan proposal tesis. Pendampingan ini merupakan bentuk tanggung jawab akademik program studi agar <strong>tidak ada seorang pun yang tertinggal</strong>. Semua mahasiswa harus dapat bergerak maju bersama, menyelesaikan studi tepat waktu, dan tetap menjaga standar kualitas akademik yang tinggi.
+          </p>
+          <div class="accent-quote">
+            “Mari teman-teman rapatkan barisan. Selangkah demi selangkah, kita songsong keberhasilan lulus tepat waktu dalam 1,5 tahun, dengan karya tesis yang berkualitas dan publikasi pada jurnal internasional bereputasi.”
+          </div>
+          <p>
+            Kegiatan pendampingan ini <strong>akan dilanjutkan</strong> bersama mahasiswa S2 Statistika Terapan kelas Reguler dan Fast Track sebagai bagian dari strategi pembinaan akademik yang inklusif dan merata. Dengan demikian, seluruh mahasiswa, tanpa terkecuali, memperoleh kesempatan yang sama untuk berkembang, memperkuat proposal riset, dan menyiapkan diri menuju tahap penelitian dan publikasi.
+          </p>
+          <p>
+            Semangat kolektif inilah yang terus dibangun oleh S2 Statistika Terapan FMIPA Unpad: menghadirkan proses pendidikan yang bukan hanya menuntut capaian, tetapi juga menghadirkan pendampingan, kebersamaan, dan komitmen kuat untuk menghasilkan lulusan yang unggul, tepat waktu, dan mampu berkontribusi di tingkat nasional maupun internasional.
+          </p>
+          <div class="pill-row">
+            <div class="pill">Pendampingan Proposal Tesis</div>
+            <div class="pill">AEE 100%</div>
+            <div class="pill">Lulus 1,5 Tahun</div>
+            <div class="pill">Publikasi Internasional Bereputasi</div>
+            <div class="pill">S2 Statistika Terapan FMIPA Unpad</div>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="card">
+            <h3 class="section-title">Foto Kegiatan Pilihan</h3>
+            <div class="sidebar-image">
+              <img src="assets/academic-news/pendampingan-bps-20261130/image-03.jpg" alt="Dokumentasi diskusi persiapan proposal tesis" />
+            </div>
+            <p class="mini-note">
+              Diskusi akademik berlangsung dalam format interaktif, dengan mahasiswa membawa perangkat kerja masing-masing sehingga proses penajaman proposal dapat dilakukan secara langsung dan lebih efektif.
+            </p>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <strong>100%</strong>
+                <span>Target AEE melalui pendampingan tesis yang terarah dan berkelanjutan.</span>
+              </div>
+              <div class="stat-box" style="background: linear-gradient(135deg, rgba(24,49,83,.96), rgba(11,79,62,.96));">
+                <strong>1,5 Tahun</strong>
+                <span>Orientasi masa studi yang realistis, disiplin, dan berkualitas bagi seluruh mahasiswa.</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="card sdg-section"><h3>Kontribusi terhadap SDG 4 · Pendidikan Berkualitas</h3><p>Pendampingan proposal tesis mendukung pendidikan tinggi yang inklusif dan berkualitas, melalui kesempatan memperoleh bimbingan akademik bagi seluruh mahasiswa. Kegiatan ini selaras dengan semangat SDG 4, khususnya akses pendidikan tinggi yang setara (target 4.3).</p><a href="https://sdgs.un.org/goals/goal4">Pelajari SDG 4 →</a></section><section id="galeri" class="gallery-section">
+        <div class="gallery-head">
+          <div>
+            <h3 class="section-title" style="font-size: 32px; font-weight: 900;">Galeri Dokumentasi Kegiatan</h3>
+            <p>Suasana pendampingan proposal tesis mahasiswa S2 Statistika Terapan FMIPA Unpad.</p>
+          </div>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="assets/academic-news/pendampingan-bps-20261130/image-04.jpg" alt="Foto kegiatan 1" />
+            <div class="caption">
+              <strong>Diskusi Intensif dan Terarah</strong>
+              <span>Mahasiswa berdiskusi aktif mengenai struktur dan substansi proposal tesis.</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/academic-news/pendampingan-bps-20261130/image-01.jpg" alt="Foto kegiatan 2" />
+            <div class="caption">
+              <strong>Pemaparan dan Umpan Balik</strong>
+              <span>Kegiatan berlangsung interaktif dengan pemaparan materi dan pembahasan draft penelitian.</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/academic-news/pendampingan-bps-20261130/image-03.jpg" alt="Foto kegiatan 3" />
+            <div class="caption">
+              <strong>Pendampingan Proposal Tesis</strong>
+              <span>Pendampingan dilakukan untuk memperkuat fokus penelitian dan kesiapan akademik mahasiswa.</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/academic-news/pendampingan-bps-20261130/image-05.jpg" alt="Foto kegiatan 4" />
+            <div class="caption">
+              <strong>Kebersamaan Akademik</strong>
+              <span>Suasana kolaboratif memperlihatkan komitmen program studi dalam mendampingi seluruh mahasiswa.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        Tidak ada seorang pun yang tertinggal — seluruh mahasiswa didampingi untuk tumbuh, menyelesaikan studi tepat waktu, dan menghasilkan karya ilmiah yang bermutu.
+      </div>
+    </div>
+  </main>
+<dialog id="lightbox"><button aria-label="Tutup foto">Tutup ×</button><img alt="Foto dokumentasi diperbesar"><p></p></dialog><script>const d=document.getElementById('lightbox');document.querySelectorAll('.gallery-item img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');const show=()=>{d.querySelector('img').src=im.src;d.querySelector('p').textContent=im.alt;d.showModal()};im.addEventListener('click',show);im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})});d.querySelector('button').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});</script></body>
+</html>
