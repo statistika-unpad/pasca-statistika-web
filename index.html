@@ -210,6 +210,14 @@
 <link rel="stylesheet" href="assets/alumni-services.css?v=20261126-s3">
 <link rel="stylesheet" href="assets/news-sdg4.css?v=20261130">
 <style>.rpl-certificate{margin-top:24px;padding-top:24px;border-top:1px solid #d5dfda}.rpl-certificate h3{margin:8px 0 16px}.rpl-certificate .accreditation-meta strong{overflow-wrap:anywhere}</style>
+<style>
+/* Extend the OBE preview to the bottom of the accreditation/video column. */
+@media (min-width: 981px) {
+ .academic-front-grid > .curriculum-infographic-card {align-self:stretch;min-height:0;grid-template-rows:auto minmax(0,1fr);align-content:stretch;}
+ .academic-front-grid .curriculum-infographic-preview {position:relative;min-height:0;max-height:none;}
+ .academic-front-grid .curriculum-infographic-preview img {position:absolute;top:0;left:0;width:100%;height:auto;}
+}
+</style>
 </head>
 <body>
   <div class="topbar">
