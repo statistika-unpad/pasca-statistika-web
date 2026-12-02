@@ -1,0 +1,138 @@
+[
+  {
+    "id": "undangan-21521-2026",
+    "category": "undangan",
+    "type": "Undangan SKR",
+    "title": "Undangan SKR — Mahdayani Putri Yunizar",
+    "number": "21521/UN6.D/PK.03.02/2026",
+    "date": "17 November 2026",
+    "event": "20 November 2026 · 10.00–12.00 WIB",
+    "pdf": "dokumen-sk/undangan/undangan-21521-2026.pdf",
+    "source": "21521 Undangan SKR an. Mahdayani Putri Yunizar (17 November 2026) (1).pdf",
+    "sha256": "7dd1c328f8b7ad012f61c14dc407144dbb229ce93f8f4b4e0318dc8927bb0a6f",
+    "people": [
+      {
+        "name": "Sri Winarni",
+        "role": "Pembimbing",
+        "page": 2
+      },
+      {
+        "name": "Defi Yusti Faidah",
+        "role": "Co. Pembimbing",
+        "page": 2
+      },
+      {
+        "name": "Gumgum Darmawan",
+        "role": "Penguji",
+        "page": 2
+      },
+      {
+        "name": "Yusep Suparman",
+        "role": "Penguji",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "pengujian-1036-2026",
+    "category": "pengujian",
+    "type": "SK Tim Penguji SUR",
+    "title": "SK Tim Penguji SUR — Raihanah Rafidah",
+    "number": "1036/UN6.D/Kep/FMIPA/2026",
+    "date": "20 Oktober 2026",
+    "event": "28 Oktober 2026",
+    "pdf": "dokumen-sk/pengujian/pengujian-1036-2026.pdf",
+    "source": "SK No 1036 Penguji SUR S2 Statistika an. Raihanah Rafidah (tgl ajuan 20 Oktober 2026) (1).pdf",
+    "sha256": "65cebf9aa4ea8f08948d429806a5eff5544d78ff3701154e84ec9f723a1a400b",
+    "people": [
+      {
+        "name": "Irlandia Ginanjar",
+        "role": "Pembimbing",
+        "page": 3
+      },
+      {
+        "name": "Restu Arisanti",
+        "role": "Co. Pembimbing",
+        "page": 3
+      },
+      {
+        "name": "I Gede Nyoman Mindra Jaya",
+        "role": "Penguji",
+        "page": 3
+      },
+      {
+        "name": "Anindya Apriliyanti Pravitasari",
+        "role": "Penguji",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "pengujian-1057-2026",
+    "category": "pengujian",
+    "type": "SK Tim Penguji SUR",
+    "title": "SK Tim Penguji SUR — Melly Mustikasari",
+    "number": "1057/UN6.D/Kep/FMIPA/2026",
+    "date": "28 Oktober 2026",
+    "event": "29 Oktober 2026",
+    "pdf": "dokumen-sk/pengujian/pengujian-1057-2026.pdf",
+    "source": "SK No 1057 Penguji SUR Statistika an. Melly Mustikasari (tgl ajuan 26 Oktober 2026) (1).pdf",
+    "sha256": "1b1fa6357f65a4c9b8d386d307daf0aec69684dd4cf361934c01eae77e901dfa",
+    "people": [
+      {
+        "name": "Irlandia Ginanjar",
+        "role": "Pembimbing",
+        "page": 3
+      },
+      {
+        "name": "Aceng Kamarudin Mutaqin",
+        "role": "Co. Pembimbing",
+        "page": 3
+      },
+      {
+        "name": "I Gede Nyoman Mindra Jaya",
+        "role": "Penguji",
+        "page": 3
+      },
+      {
+        "name": "Lienda Noviyanti",
+        "role": "Penguji",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "undangan-22353-2026",
+    "category": "undangan",
+    "type": "Undangan SKR",
+    "title": "Undangan SKR — Andrew Hosea Talakua",
+    "number": "22353/UN6.D/PK.03.02/2026",
+    "date": "30 November 2026",
+    "event": "3 Desember 2026 · 08.00–10.00 WIB",
+    "pdf": "dokumen-sk/undangan/undangan-22353-2026.pdf",
+    "source": "22353 Undangan SKR an. Andrew Hosea Talakua (30 November 2026).pdf",
+    "sha256": "1f8652bf613f18f8a2f2e207bf88e063bdf4e0970c2ff618d65a2befe8b95bb5",
+    "people": [
+      {
+        "name": "Budhi Handoko",
+        "role": "Pembimbing",
+        "page": 2
+      },
+      {
+        "name": "I Gede Nyoman Mindra Jaya",
+        "role": "Co. Pembimbing",
+        "page": 2
+      },
+      {
+        "name": "Gumgum Darmawan",
+        "role": "Penguji",
+        "page": 2
+      },
+      {
+        "name": "Hasna Afifah Rusyda",
+        "role": "Penguji",
+        "page": 2
+      }
+    ]
+  }
+]
