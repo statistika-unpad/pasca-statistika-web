@@ -22,7 +22,7 @@ jobs:
       - name: Siapkan berkas situs
         run: |
           mkdir "$RUNNER_TEMP/pages"
-          git archive HEAD -- . ':!dokumen-sk' ':!.github' | tar -xf - -C "$RUNNER_TEMP/pages"
+          git archive HEAD -- . ':!dokumen-sk' ':!@Video Testimoni' ':!VisiMisi.mp4' ':!S2 Stat FMIPA UNPAD.mp4' ':!.github' | tar -xf - -C "$RUNNER_TEMP/pages"
       - name: Verifikasi rujukan arsip tambahan
         run: |
           python3 - <<'PY'
@@ -35,8 +35,7 @@ jobs:
 
           site = Path(os.environ["RUNNER_TEMP"]) / "pages"
           candidates = [
-              "@Evaluasi PBM", "@PKM", "@Video Testimoni",
-              "VisiMisi.mp4", "S2 Stat FMIPA UNPAD.mp4",
+              "@Evaluasi PBM", "@PKM",
           ]
           text_extensions = {
               ".html", ".htm", ".css", ".js", ".mjs", ".json", ".xml",
@@ -70,6 +69,9 @@ jobs:
           PY
           test -f "$RUNNER_TEMP/pages/index.html"
           test ! -e "$RUNNER_TEMP/pages/dokumen-sk"
+          test ! -e "$RUNNER_TEMP/pages/@Video Testimoni"
+          test ! -e "$RUNNER_TEMP/pages/VisiMisi.mp4"
+          test ! -e "$RUNNER_TEMP/pages/S2 Stat FMIPA UNPAD.mp4"
       - name: Ukur paket situs
         run: |
           site="$RUNNER_TEMP/pages"
