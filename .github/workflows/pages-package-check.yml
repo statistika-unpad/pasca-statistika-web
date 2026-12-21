@@ -23,6 +23,51 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/pages"
           git archive HEAD -- . ':!dokumen-sk' ':!.github' | tar -xf - -C "$RUNNER_TEMP/pages"
+      - name: Verifikasi rujukan arsip tambahan
+        run: |
+          python3 - <<'PY'
+          import html
+          import os
+          import re
+          import shutil
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          site = Path(os.environ["RUNNER_TEMP"]) / "pages"
+          candidates = [
+              "@Evaluasi PBM", "@PKM", "@Video Testimoni",
+              "VisiMisi.mp4", "S2 Stat FMIPA UNPAD.mp4",
+          ]
+          text_extensions = {
+              ".html", ".htm", ".css", ".js", ".mjs", ".json", ".xml",
+              ".svg", ".txt", ".md", ".csv", ".tsv", ".yaml", ".yml",
+              ".webmanifest", ".map", ".php",
+          }
+          references = {name: [] for name in candidates}
+          for path in site.rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in text_extensions:
+                  continue
+              relative = path.relative_to(site)
+              content = path.read_text(encoding="utf-8", errors="replace")
+              content = unquote(html.unescape(content)).replace(r"\/", "/")
+              content = re.sub(r"\\u0040", "@", content, flags=re.IGNORECASE).casefold()
+              for name in candidates:
+                  if relative.parts[0] != name and name.casefold() in content:
+                      references[name].append(str(relative))
+
+          for name, sources in references.items():
+              path = site / name
+              if sources:
+                  print(f"Dipertahankan: {name} ({len(sources)} berkas merujuk)")
+                  for source in sources[:5]:
+                      print(f"  {source}")
+              elif path.is_dir():
+                  shutil.rmtree(path)
+                  print(f"Dikecualikan dari paket uji: {name}")
+              elif path.is_file():
+                  path.unlink()
+                  print(f"Dikecualikan dari paket uji: {name}")
+          PY
           test -f "$RUNNER_TEMP/pages/index.html"
           test ! -e "$RUNNER_TEMP/pages/dokumen-sk"
       - name: Ukur paket situs
