@@ -327,6 +327,62 @@
   #kurikulum .academic-apps-student-links{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<style>
+/* Compact navigation for the S2 and S3 workspaces. */
+#program-workspace .workspace-sidebar .portal-menu-group{
+  margin-block:0 .65rem;
+  border:1px solid #dbe5e9;
+  border-radius:.75rem;
+  background:#fff;
+  overflow:hidden;
+}
+#program-workspace .workspace-sidebar .portal-menu-group > summary{
+  padding:.68rem .75rem;
+  background:#eef5f7;
+  color:#183f54;
+  line-height:1.35;
+}
+#program-workspace .workspace-sidebar .portal-group-count{
+  margin-inline-start:.45rem;
+  padding:.05rem .35rem;
+  border-radius:1rem;
+  background:#dce9ef;
+  color:#31546a;
+}
+#program-workspace .workspace-sidebar .portal-menu-items{
+  padding:.28rem .35rem .4rem;
+}
+#program-workspace .workspace-sidebar .portal-menu-items > a{
+  box-sizing:border-box;
+  min-height:40px;
+  margin:.15rem 0 0;
+  padding:.55rem .7rem;
+  border-radius:.5rem;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#program-workspace .workspace-sidebar .portal-menu-items > a.workspace-menu-subitem{
+  position:relative;
+  padding-inline-start:1.85rem;
+}
+#program-workspace .workspace-sidebar .portal-menu-items > a.workspace-menu-subitem::before{
+  inset-inline-start:.75rem;
+  top:1rem;
+  width:.34rem;
+  height:.34rem;
+  border-radius:50%;
+  background:#b58424;
+}
+#program-workspace .workspace-sidebar .portal-menu-items > a.workspace-menu-subitem.active::before{
+  background:#ffdd83;
+}
+#program-workspace .workspace-sidebar .portal-menu-group > summary:focus-visible,
+#program-workspace .workspace-sidebar .portal-menu-items > a:focus-visible{
+  outline:2px solid #987325;
+  outline-offset:-3px;
+}
+</style>
 </head>
 <body>
   <div class="topbar">
