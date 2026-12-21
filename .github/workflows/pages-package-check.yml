@@ -101,13 +101,13 @@ jobs:
             exit 1
           fi
       - name: Unggah artefak GitHub Pages
-        if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Terbitkan kartu layanan ringkas'))
+        if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Terbitkan revisi menu program'))
         uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/pages
 
   deploy:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Terbitkan kartu layanan ringkas'))
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Terbitkan revisi menu program'))
     needs: measure
     runs-on: ubuntu-latest
     concurrency: github-pages
