@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/pages-package-check.yml
+      - .github/scripts/optimize-pages-images.py
       - index.html
       - dokumen-sk/**
   workflow_dispatch:
@@ -72,6 +73,11 @@ jobs:
           test ! -e "$RUNNER_TEMP/pages/@Video Testimoni"
           test ! -e "$RUNNER_TEMP/pages/VisiMisi.mp4"
           test ! -e "$RUNNER_TEMP/pages/S2 Stat FMIPA UNPAD.mp4"
+      - name: Optimalkan gambar pada salinan situs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil
+          /usr/bin/python3 .github/scripts/optimize-pages-images.py "$RUNNER_TEMP/pages"
       - name: Ukur paket situs
         run: |
           site="$RUNNER_TEMP/pages"
