@@ -1,0 +1,41 @@
+name: Uji ukuran paket GitHub Pages
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/pages-package-check.yml
+      - index.html
+      - dokumen-sk/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Siapkan berkas situs
+        run: |
+          mkdir "$RUNNER_TEMP/pages"
+          git archive HEAD -- . ':!dokumen-sk' ':!.github' | tar -xf - -C "$RUNNER_TEMP/pages"
+          test -f "$RUNNER_TEMP/pages/index.html"
+          test ! -e "$RUNNER_TEMP/pages/dokumen-sk"
+      - name: Ukur paket situs
+        run: |
+          site="$RUNNER_TEMP/pages"
+          tar -cf "$RUNNER_TEMP/pages.tar" -C "$site" .
+          tar_bytes=$(stat -c %s "$RUNNER_TEMP/pages.tar")
+          compressed_bytes=$(gzip -1 -c "$RUNNER_TEMP/pages.tar" | wc -c)
+          {
+            echo "Tar tanpa kompresi: $tar_bytes byte"
+            echo "Estimasi paket gzip: $compressed_bytes byte"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$compressed_bytes" -ge 1000000000 ]; then
+            echo "::error::Estimasi paket gzip masih melampaui batas 1 GB."
+            exit 1
+          fi
