@@ -1,4 +1,4 @@
-name: Uji ukuran paket GitHub Pages
+name: Build dan publikasi GitHub Pages
 
 on:
   pull_request:
@@ -9,6 +9,11 @@ on:
       - index.html
       - dokumen-sk/**
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publikasikan hasil build ke GitHub Pages
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -92,3 +97,24 @@ jobs:
             echo "::error::Estimasi paket gzip masih melampaui batas 1 GB."
             exit 1
           fi
+      - name: Unggah artefak GitHub Pages
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    needs: measure
+    runs-on: ubuntu-latest
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publikasikan ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
