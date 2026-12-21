@@ -257,17 +257,75 @@
 .portal-start .student-services-shortcut .portal-shortcut-icon{background:#ffffff24;border-color:#ffffff40}
 .portal-start .student-services-shortcut .portal-shortcut-number{background:#ffffff20;border:1px solid #ffffff50;border-radius:999px;padding:.25rem .55rem;letter-spacing:normal}
 .portal-start .student-services-shortcut:focus-visible{outline:3px solid #a7650a;outline-offset:3px}
-#kurikulum .academic-apps-grid,#kurikulum .academic-apps-student-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+#kurikulum .academic-apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
 #kurikulum .academic-apps-card{min-width:0;display:flex;flex-direction:column}
-#kurikulum .academic-apps-card .academic-apps-button{margin-top:auto}
-#kurikulum .academic-apps-student-links{margin-top:1rem}
-#kurikulum .academic-apps-student-links section{min-width:0;background:#fff;border:1px solid #cbdde7;border-radius:.75rem;padding:.75rem}
-#kurikulum .academic-apps-student-links h4{margin:0 0 .35rem;color:#133954}
-#kurikulum .academic-apps-student-links a{color:#153d60;text-decoration:none;font-weight:600}
-#kurikulum :is(.academic-apps-button,.academic-apps-student-links a){box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;gap:.5rem;padding:.55rem .65rem}
-#kurikulum .academic-apps-student-links a+a{border-top:1px solid #dbe6ee}
-#kurikulum .academic-apps-student-links a:hover{background:#edf7fa;text-decoration:underline}
-#kurikulum .academic-apps a:focus-visible{outline:3px solid #a7650a;outline-offset:2px}
+#kurikulum .academic-apps-card .academic-apps-button{margin-top:auto;white-space:normal}
+#kurikulum .academic-apps-student-links{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.75rem;
+  margin-top:1rem;
+}
+#kurikulum .academic-apps-student-links > section{
+  --card-start:#215c90;
+  --card-end:#163d64;
+  --shortcut-text:#153d60;
+  min-width:0;
+  padding:.7rem;
+  border:1px solid #ffffff38;
+  border-radius:.85rem;
+  background:linear-gradient(145deg,var(--card-start),var(--card-end));
+  color:#fff;
+}
+#kurikulum .academic-apps-student-links > section:nth-child(2){
+  --card-start:#157460;
+  --card-end:#0a5047;
+}
+#kurikulum .academic-apps-student-links > section:nth-child(3){
+  --card-start:#ffe49a;
+  --card-end:#efbd58;
+  --shortcut-text:#fff;
+  color:#17394b;
+}
+#kurikulum .academic-apps-student-links > section:nth-child(4){
+  --card-start:#176471;
+  --card-end:#133e55;
+}
+#kurikulum .academic-apps-student-links h4{
+  margin:0 0 .45rem;
+  padding-inline:.15rem;
+  color:inherit;
+  font-size:.94rem;
+  line-height:1.25;
+}
+#kurikulum .academic-apps-student-links a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-sizing:border-box;
+  min-height:44px;
+  gap:.45rem;
+  padding:.35rem .55rem;
+  border-radius:.5rem;
+  background:#f8fbfd;
+  color:var(--shortcut-text);
+  font-size:.84rem;
+  font-weight:700;
+  line-height:1.25;
+  text-decoration:none;
+}
+#kurikulum .academic-apps-student-links > section:nth-child(3) a{background:#17394b}
+#kurikulum .academic-apps-student-links a+a{margin-top:.35rem}
+#kurikulum .academic-apps-student-links a span:first-child{min-width:0;overflow-wrap:anywhere}
+#kurikulum .academic-apps-student-links a span:last-child{flex:none}
+#kurikulum .academic-apps-student-links a:hover{text-decoration:underline}
+#kurikulum .academic-apps a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:980px){
+  #kurikulum .academic-apps-student-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  #kurikulum .academic-apps-student-links{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
