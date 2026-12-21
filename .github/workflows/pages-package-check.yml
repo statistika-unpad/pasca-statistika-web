@@ -1,9 +1,6 @@
 name: Build dan publikasi GitHub Pages
 
 on:
-  push:
-    branches: [main]
-    paths: [.github/workflows/pages-package-check.yml]
   pull_request:
     branches: [main]
     paths:
@@ -101,13 +98,13 @@ jobs:
             exit 1
           fi
       - name: Unggah artefak GitHub Pages
-        if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Terbitkan revisi menu program'))
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
         uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/pages
 
   deploy:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Terbitkan revisi menu program'))
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
     needs: measure
     runs-on: ubuntu-latest
     concurrency: github-pages
