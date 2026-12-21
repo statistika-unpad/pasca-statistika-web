@@ -1,0 +1,120 @@
+name: Build dan publikasi GitHub Pages
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/pages-package-check.yml
+      - .github/scripts/optimize-pages-images.py
+      - index.html
+      - dokumen-sk/**
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publikasikan hasil build ke GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Siapkan berkas situs
+        run: |
+          mkdir "$RUNNER_TEMP/pages"
+          git archive HEAD -- . ':!dokumen-sk' ':(exclude,literal)@Video Testimoni' ':!VisiMisi.mp4' ':!S2 Stat FMIPA UNPAD.mp4' ':!.github' | tar -xf - -C "$RUNNER_TEMP/pages"
+      - name: Verifikasi rujukan arsip tambahan
+        run: |
+          python3 - <<'PY'
+          import html
+          import os
+          import re
+          import shutil
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          site = Path(os.environ["RUNNER_TEMP"]) / "pages"
+          candidates = [
+              "@Evaluasi PBM", "@PKM",
+          ]
+          text_extensions = {
+              ".html", ".htm", ".css", ".js", ".mjs", ".json", ".xml",
+              ".svg", ".txt", ".md", ".csv", ".tsv", ".yaml", ".yml",
+              ".webmanifest", ".map", ".php",
+          }
+          references = {name: [] for name in candidates}
+          for path in site.rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in text_extensions:
+                  continue
+              relative = path.relative_to(site)
+              content = path.read_text(encoding="utf-8", errors="replace")
+              content = unquote(html.unescape(content)).replace(r"\/", "/")
+              content = re.sub(r"\\u0040", "@", content, flags=re.IGNORECASE).casefold()
+              for name in candidates:
+                  if relative.parts[0] != name and name.casefold() in content:
+                      references[name].append(str(relative))
+
+          for name, sources in references.items():
+              path = site / name
+              if sources:
+                  print(f"Dipertahankan: {name} ({len(sources)} berkas merujuk)")
+                  for source in sources[:5]:
+                      print(f"  {source}")
+              elif path.is_dir():
+                  shutil.rmtree(path)
+                  print(f"Dikecualikan dari paket uji: {name}")
+              elif path.is_file():
+                  path.unlink()
+                  print(f"Dikecualikan dari paket uji: {name}")
+          PY
+          test -f "$RUNNER_TEMP/pages/index.html"
+          test ! -e "$RUNNER_TEMP/pages/dokumen-sk"
+          test ! -e "$RUNNER_TEMP/pages/@Video Testimoni"
+          test ! -e "$RUNNER_TEMP/pages/VisiMisi.mp4"
+          test ! -e "$RUNNER_TEMP/pages/S2 Stat FMIPA UNPAD.mp4"
+      - name: Optimalkan gambar pada salinan situs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil
+          /usr/bin/python3 .github/scripts/optimize-pages-images.py "$RUNNER_TEMP/pages"
+      - name: Ukur paket situs
+        run: |
+          site="$RUNNER_TEMP/pages"
+          tar -cf "$RUNNER_TEMP/pages.tar" -C "$site" .
+          tar_bytes=$(stat -c %s "$RUNNER_TEMP/pages.tar")
+          compressed_bytes=$(gzip -1 -c "$RUNNER_TEMP/pages.tar" | wc -c)
+          {
+            echo "Tar tanpa kompresi: $tar_bytes byte"
+            echo "Estimasi paket gzip: $compressed_bytes byte"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$compressed_bytes" -ge 1000000000 ]; then
+            echo "::error::Estimasi paket gzip masih melampaui batas 1 GB."
+            exit 1
+          fi
+      - name: Unggah artefak GitHub Pages
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    needs: measure
+    runs-on: ubuntu-latest
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publikasikan ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
