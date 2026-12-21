@@ -22,7 +22,7 @@ jobs:
       - name: Siapkan berkas situs
         run: |
           mkdir "$RUNNER_TEMP/pages"
-          git archive HEAD -- . ':!dokumen-sk' ':!@Video Testimoni' ':!VisiMisi.mp4' ':!S2 Stat FMIPA UNPAD.mp4' ':!.github' | tar -xf - -C "$RUNNER_TEMP/pages"
+          git archive HEAD -- . ':!dokumen-sk' ':(exclude,literal)@Video Testimoni' ':!VisiMisi.mp4' ':!S2 Stat FMIPA UNPAD.mp4' ':!.github' | tar -xf - -C "$RUNNER_TEMP/pages"
       - name: Verifikasi rujukan arsip tambahan
         run: |
           python3 - <<'PY'
