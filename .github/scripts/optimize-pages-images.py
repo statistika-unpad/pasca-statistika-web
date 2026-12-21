@@ -13,6 +13,16 @@ PAGES = (
     "dokumen-peo/laporan-peo-kurikulum-obe-2023-evaluasi-2025.html",
     "capacity-building-departemen-statistika-unpad-30-juli-2026.html",
     "dokumen-vmts/sosialisasi-vmts-2025.html",
+    "dokumen-vmts/sosialisasi-vmts-2024.html",
+    "dokumen-vmts/berita-acara-penyusunan-vmts-2023-2028.html",
+    "profil-dosen-statistika-unpad/dokumen-pengajaran/Sains_Data_Inovasi_Regional.html",
+    "kegiatan-workshop/berita-workshop-asuransi-gempa.html",
+    "kolaborasi-pengajaran/Ekonometrika.html",
+    "@OBE 2026/Laporan_Ketepatan_Waktu_Kelulusan_S2_Statistika_2022_2024.html",
+    "roadmap-penelitian/roadmap-penelitian-s2-statistika-terapan-2025.html",
+    "@OBE 2026/Laporan_Indeks_Prestasi_Lulusan_S2_Statistika_2022_2024.html",
+    "@Dokumen S3/Survey Penentuan Visi Misi dan Profil Lulusan.html",
+    "berita-kebersamaan-departemen-statistika-unpad-26-agustus-2026.html",
 )
 IMG = re.compile(rb"<img\b(?:[^'\">]|\"[^\"]*\"|'[^']*')*>", re.I)
 SOURCE = re.compile(
