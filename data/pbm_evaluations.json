@@ -4,34 +4,6 @@
   "total": 6,
   "documents": [
     {
-      "id": "evaluasi-pbm-ganjil-2026-2027",
-      "period": "Ganjil 2026/2027",
-      "semester": "Ganjil",
-      "semesterEn": "Odd",
-      "academicYear": "2026/2027",
-      "title": "Evaluasi PBM Semester Ganjil 2026/2027",
-      "titleId": "Evaluasi PBM Semester Ganjil 2026/2027",
-      "titleEn": "PBM-Lecturer Evaluation — Odd Semester 2026/2027",
-      "description": "Laporan evaluasi terpadu pelaksanaan PBM berbasis OBE, evaluasi dosen oleh mahasiswa, analisis kualitas pembelajaran, dan rencana tindak lanjut peningkatan mutu akademik (147 halaman).",
-      "descriptionId": "Laporan evaluasi terpadu pelaksanaan PBM berbasis OBE, evaluasi dosen oleh mahasiswa, analisis kualitas pembelajaran, dan rencana tindak lanjut peningkatan mutu akademik (147 halaman).",
-      "descriptionEn": "Integrated OBE teaching and learning evaluation, student feedback on lecturers, learning quality analysis, and continuous improvement plan (147 pages).",
-      "file": "Evaluasi PBM-Dosen Ganjil 2026-2027.pdf",
-      "href": "%40Evaluasi%20PBM/Evaluasi%20PBM-Dosen%20Ganjil%202026-2027.pdf",
-      "format": "PDF",
-      "sizeKb": 2699,
-      "resources": [
-        {
-          "type": "PDF",
-          "labelId": "Buka Laporan Evaluasi",
-          "labelEn": "Open Evaluation Report",
-          "href": "%40Evaluasi%20PBM/Evaluasi%20PBM-Dosen%20Ganjil%202026-2027.pdf",
-          "file": "Evaluasi PBM-Dosen Ganjil 2026-2027.pdf",
-          "sizeKb": 2699
-        }
-      ],
-      "source": "@Evaluasi PBM"
-    },
-    {
       "id": "evaluasi-pbm-genap-2023-2024",
       "period": "Genap 2023/2024",
       "semester": "Genap",
@@ -131,6 +103,34 @@
           "href": "%40Evaluasi%20PBM/Genap%202025-2026%20Apresiasi%20Evaluasi%20Pembelajaran%20Mahasiswa.pdf",
           "file": "Genap 2025-2026 Apresiasi Evaluasi Pembelajaran Mahasiswa.pdf",
           "sizeKb": 3935
+        }
+      ],
+      "source": "@Evaluasi PBM"
+    },
+    {
+      "id": "evaluasi-pbm-ganjil-2026-2027",
+      "period": "Ganjil 2026/2027",
+      "semester": "Ganjil",
+      "semesterEn": "Odd",
+      "academicYear": "2026/2027",
+      "title": "Evaluasi PBM Semester Ganjil 2026/2027",
+      "titleId": "Evaluasi PBM Semester Ganjil 2026/2027",
+      "titleEn": "PBM-Lecturer Evaluation — Odd Semester 2026/2027",
+      "description": "Laporan evaluasi terpadu pelaksanaan PBM berbasis OBE, evaluasi dosen oleh mahasiswa, analisis kualitas pembelajaran, dan rencana tindak lanjut peningkatan mutu akademik (147 halaman).",
+      "descriptionId": "Laporan evaluasi terpadu pelaksanaan PBM berbasis OBE, evaluasi dosen oleh mahasiswa, analisis kualitas pembelajaran, dan rencana tindak lanjut peningkatan mutu akademik (147 halaman).",
+      "descriptionEn": "Integrated OBE teaching and learning evaluation, student feedback on lecturers, learning quality analysis, and continuous improvement plan (147 pages).",
+      "file": "Evaluasi PBM-Dosen Ganjil 2026-2027.pdf",
+      "href": "%40Evaluasi%20PBM/Evaluasi%20PBM-Dosen%20Ganjil%202026-2027.pdf",
+      "format": "PDF",
+      "sizeKb": 2699,
+      "resources": [
+        {
+          "type": "PDF",
+          "labelId": "Buka Laporan Evaluasi",
+          "labelEn": "Open Evaluation Report",
+          "href": "%40Evaluasi%20PBM/Evaluasi%20PBM-Dosen%20Ganjil%202026-2027.pdf",
+          "file": "Evaluasi PBM-Dosen Ganjil 2026-2027.pdf",
+          "sizeKb": 2699
         }
       ],
       "source": "@Evaluasi PBM"
