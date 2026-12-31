@@ -26,6 +26,10 @@ try{
  await page.locator('#home-button').click();
  for(const width of [360,768,1440]){await page.setViewportSize({width,height:900});const scroll=await page.evaluate(()=>document.documentElement.scrollWidth);assert.ok(scroll<=width,'Horizontal overflow '+width+' / '+scroll);}
  assert.deepEqual(errors,[]);
+ // Previously bookmarked homepage and tracked home URLs must land in the new portal.
+ for(const suffix of ['#home','?utm_source=test#home','?utm_source=test']){await page.goto('http://127.0.0.1:8765/'+suffix);await page.waitForURL(u=>u.pathname==='/portal-v2.html');assert.equal(await page.locator('#main-nav button').count(),7);}
+ // Explicit old homepage and existing deep links remain available.
+ await page.goto('http://127.0.0.1:8765/?legacy=1#home');await page.locator('#home').waitFor({state:'attached'});assert.match(page.url(),/\?legacy=1#home$/);
  // Legacy path must remain local and must not navigate to portal-v2.
  await page.goto('http://127.0.0.1:8765/#kurikulum');await page.locator('#kurikulum').waitFor({state:'attached'});assert.match(page.url(),/#kurikulum$/);
  await page.goto('http://127.0.0.1:8765/?legacy=1');assert.match(page.url(),/\?legacy=1$/);

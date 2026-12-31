@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <!-- Portal 2.0 default entry; legacy hash/query routes remain intact. -->
-  <script>if (!location.hash && !location.search) location.replace(new URL('portal-v2.html', location.href).href);</script>
+  <!-- Portal 2.0 home entry (including old #home bookmarks); explicit legacy and deep links remain intact. -->
+  <script>(function(){var q=new URLSearchParams(location.search);var trackingOnly=Array.from(q.keys()).every(function(k){return /^(utm_.+|gclid|fbclid|msclkid)$/i.test(k);});if((!location.hash||location.hash==="#home")&&trackingOnly){var url=new URL("portal-v2.html",location.href);url.search=location.search;location.replace(url.href);}})();</script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>S2 Statistika Terapan Unpad | Program Magister FMIPA</title>
