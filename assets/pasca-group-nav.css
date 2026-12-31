@@ -1,0 +1,26 @@
+/* Only navigation and task shortcuts; original hero, content, news, and branding are unchanged. */
+#pasca-group-nav {position:relative;background:#143d5d;color:#fff;z-index:2;border-bottom:3px solid #f2a900;}
+#pasca-group-nav [hidden]{display:none!important}
+.pasca-nav-bar{display:flex;align-items:center;min-height:48px}
+.pasca-nav-buttons{display:flex;align-items:stretch;justify-content:space-between;width:100%;gap:3px}
+.pasca-nav-button,.pasca-nav-mobile{border:0;background:transparent;color:white;font:inherit;font-size:14px;font-weight:750;padding:13px 11px;cursor:pointer;text-align:left}
+.pasca-nav-button:after{content:"▾";margin-left:8px;color:#f2c760;font-size:11px}
+.pasca-nav-button:hover,.pasca-nav-button[aria-expanded=true],.pasca-nav-mobile:hover{background:rgba(255,255,255,.12)}
+.pasca-nav-button:focus-visible,.pasca-nav-mobile:focus-visible,.pasca-nav-panel a:focus-visible,.pasca-quick a:focus-visible{outline:3px solid #f2a900;outline-offset:-3px}
+.pasca-nav-mobile{display:none}
+.pasca-nav-panel{position:absolute;left:0;right:0;top:100%;background:#fff;color:#143d5d;box-shadow:0 18px 32px #142e4250;border-bottom:4px solid #f2a900;max-height:min(64vh,560px);overflow:auto;overscroll-behavior:contain}
+.pasca-nav-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;padding:24px 0 28px}
+.pasca-nav-column{min-width:0}
+.pasca-nav-column h2{font-size:14px;margin:0 0 9px;padding-bottom:9px;border-bottom:2px solid #e1ad36;letter-spacing:0;color:#143d5d}
+.pasca-nav-column ul{padding:0;margin:0;list-style:none}
+.pasca-nav-column li{margin:0}
+.pasca-nav-column a{display:block;text-decoration:none;font-size:13.5px;line-height:1.4;color:#243e53;padding:7px 8px;border-radius:4px;overflow-wrap:anywhere}
+.pasca-nav-column a:hover{background:#f6eddb;color:#143d5d;text-decoration:underline}
+.pasca-quick{display:flex;align-items:center;gap:18px;border-bottom:1px solid #ddd2c1;padding:18px 0}
+.pasca-quick h2{font-size:15px;color:#143d5d;margin:0;white-space:nowrap}
+.pasca-quick-links{display:flex;flex-wrap:wrap;gap:8px 10px;width:100%}
+.pasca-quick a{text-decoration:none;border:1px solid #d7dfe3;background:#fff;color:#143d5d;border-radius:6px;padding:8px 12px;font-size:13px;font-weight:750}
+.pasca-quick a:hover{border-color:#f2a900;background:#fff7e2}
+@media(max-width:1050px){.pasca-nav-button{font-size:12.5px;padding:12px 7px}.pasca-nav-button:after{margin-left:5px}}
+@media(max-width:820px){.pasca-nav-mobile{display:block;width:100%}.pasca-nav-mobile:after{content:"☰";float:right}.pasca-nav-bar{flex-wrap:wrap;gap:0}.pasca-nav-buttons{display:none}.pasca-mobile-open .pasca-nav-buttons{display:flex;flex-wrap:wrap;justify-content:flex-start}.pasca-nav-button{font-size:13px;padding:10px}.pasca-nav-panel{max-height:55vh}.pasca-nav-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 0}.pasca-quick{display:block;padding:14px 0}.pasca-quick h2{margin-bottom:8px}}
+@media(max-width:460px){.pasca-nav-content{grid-template-columns:1fr}.pasca-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pasca-quick a{font-size:12px;padding:8px;min-width:0}.pasca-nav-column a{font-size:13px}}
