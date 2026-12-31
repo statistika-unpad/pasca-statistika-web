@@ -143,3 +143,10 @@ Profil dan strategi di Tentang; pendaftaran/pendanaan di Penerimaan; proses kuli
 
 ## Cara melihat preview
 Buka `portal-v2.html` di browser (unduh HTML dari branch). Dibutuhkan koneksi internet untuk logo, foto kampus, dan membuka halaman sumber. Preview memiliki `noindex` dan tidak dipublikasikan ke GitHub Pages.
+
+## Penyempurnaan setelah persetujuan pemilik (31 Desember 2026)
+- Katalog diperluas menjadi 100 entri statis dari tujuh layanan/halaman tambahan yang sudah ada di sumber utama; tiga indeks dokumen publik diperiksa otomatis pada runtime tanpa menduplikasi URL.
+- `index.html` hanya menerima satu redirect awal untuk URL tanpa hash dan tanpa query serta perubahan target tautan logo ke portal. Semua konten, ID, skrip, dan URL hash/query lama dipertahankan; `/#home` tetap membuka tampilan lama. Perubahan di branch pengembangan telah diverifikasi ulang byte-for-byte dengan versi yang diunggah.
+- Tautan internal pada portal baru memakai base relatif dan terbuka pada tab yang sama; sistem eksternal tetap terbuka di tab baru. Akses situs akademik lengkap diarahkan ke `/#home` untuk menghindari redirect berulang.
+- Uji simulasi DOM dan pemeriksaan sintaks JavaScript lulus untuk 7 menu, 6 peran, pencarian, filter tahun/jenis/program, tampilan ID/EN, dan hasil kosong. Browser cloud memverifikasi halaman lama `/#kurikulum` sebelum rilis. Pengujian visual portal baru dan pengecekan seluruh sistem luar belum selesai pada saat catatan ini ditulis.
+- Status pengujian paket Pages dan publikasi harus diperiksa terpisah dari status merge; jangan mengklaim website produksi telah berubah sebelum URL publik terverifikasi.
