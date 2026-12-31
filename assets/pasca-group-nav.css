@@ -1,5 +1,5 @@
 /* Only navigation and task shortcuts; original hero, content, news, and branding are unchanged. */
-#pasca-group-nav {position:relative;background:#143d5d;color:#fff;z-index:2;border-bottom:3px solid #f2a900;}
+#pasca-group-nav {position:relative;background:#143d5d;color:#fff;z-index:100;border-bottom:3px solid #f2a900;}
 #pasca-group-nav [hidden]{display:none!important}
 .pasca-nav-bar{display:flex;align-items:center;min-height:48px}
 .pasca-nav-buttons{display:flex;align-items:stretch;justify-content:space-between;width:100%;gap:3px}
@@ -24,3 +24,6 @@
 @media(max-width:1050px){.pasca-nav-button{font-size:12.5px;padding:12px 7px}.pasca-nav-button:after{margin-left:5px}}
 @media(max-width:820px){.pasca-nav-mobile{display:block;width:100%}.pasca-nav-mobile:after{content:"☰";float:right}.pasca-nav-bar{flex-wrap:wrap;gap:0}.pasca-nav-buttons{display:none}.pasca-mobile-open .pasca-nav-buttons{display:flex;flex-wrap:wrap;justify-content:flex-start}.pasca-nav-button{font-size:13px;padding:10px}.pasca-nav-panel{max-height:55vh}.pasca-nav-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 0}.pasca-quick{display:block;padding:14px 0}.pasca-quick h2{margin-bottom:8px}}
 @media(max-width:460px){.pasca-nav-content{grid-template-columns:1fr}.pasca-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pasca-quick a{font-size:12px;padding:8px;min-width:0}.pasca-nav-column a{font-size:13px}}
+
+/* Keep older independently positioned announcement cards below the navigation overlay. */
+.site-header .latest-information{position:relative;z-index:0;isolation:isolate}
