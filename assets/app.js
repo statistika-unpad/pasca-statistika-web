@@ -6900,7 +6900,7 @@ const initialWorkspaceProgram = workspacePanelIds.includes(initialWorkspaceId)
   : "none";
 setActiveWorkspacePanel(
   initialWorkspaceId,
-  workspacePanelIds.includes(initialWorkspaceId),
+  Boolean(initialWorkspaceHash && initialWorkspaceHash !== 'home' && workspacePanelIds.includes(initialWorkspaceId)),
   initialWorkspaceProgram,
   workspacePanelScrollTargetFromHash(initialWorkspaceHash)
 );
