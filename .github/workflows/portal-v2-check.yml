@@ -1,0 +1,38 @@
+name: Uji browser Portal 2.0
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - portal-v2.html
+      - index.html
+      - tests/portal-v2-browser.cjs
+      - .github/workflows/portal-v2-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /index.html
+            /portal-v2.html
+            /tests/portal-v2-browser.cjs
+            /assets/logo-unpad.png
+            /assets/campus-hero.jpg
+            /data/pbm_evaluations.json
+            /data/curriculum_docs.json
+            /data/thesis_guides.json
+          sparse-checkout-cone-mode: false
+      - name: Install browser test driver
+        run: npm install --prefix "$RUNNER_TEMP/portal-test" --ignore-scripts --no-fund --no-audit playwright-core@1.52.0
+      - name: Run isolated portal test
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/portal-test-http.log" 2>&1 &
+          export NODE_PATH="$RUNNER_TEMP/portal-test/node_modules"
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          node tests/portal-v2-browser.cjs
